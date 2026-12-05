@@ -1,59 +1,58 @@
-#include &lt;stdio.h&gt;
+#include <stdio.h>
 
 struct Student
 {
-int rollNo;
-char name[50];
-float marks;
+    int rollNo;
+    char name[50];
+    float marks;
 };
 
 int main()
 {
-struct Student s;
-FILE *file;
+    struct Student s;
+    FILE *file;
 
-printf(&quot;Enter Roll Number: &quot;);
-scanf(&quot;%d&quot;, &amp;s.rollNo);
+    printf("Enter Roll Number: ");
+    scanf("%d", &s.rollNo);
 
-printf(&quot;Enter Name: &quot;);
-scanf(&quot; %[^\n]&quot;, s.name);
+    printf("Enter Name: ");
+    scanf(" %[^\n]", s.name);
 
-printf(&quot;Enter Marks: &quot;);
-scanf(&quot;%f&quot;, &amp;s.marks);
+    printf("Enter Marks: ");
+    scanf("%f", &s.marks);
 
-file = fopen(&quot;student.txt&quot;, &quot;w&quot;);
+    file = fopen("student.txt", "w");
 
-if (file == NULL)
-{
-printf(&quot;Unable to create the file.\n&quot;);
-return 1;
-}
+    if (file == NULL)
+    {
+        printf("Unable to create the file.\n");
+        return 1;
+    }
 
-fprintf(file, &quot;Roll Number: %d\n&quot;, s.rollNo);
-fprintf(file, &quot;Name: %s\n&quot;, s.name);
-fprintf(file, &quot;Marks: %.2f\n&quot;, s.marks);
+    fprintf(file, "Roll Number: %d\n", s.rollNo);
+    fprintf(file, "Name: %s\n", s.name);
+    fprintf(file, "Marks: %.2f\n", s.marks);
 
-fclose(file);
+    fclose(file);
 
-file = fopen(&quot;student.txt&quot;, &quot;r&quot;);
+    file = fopen("student.txt", "r");
 
-if (file == NULL)
-{
-printf(&quot;Unable to open the file.\n&quot;);
+    if (file == NULL)
+    {
+        printf("Unable to open the file.\n");
+        return 1;
+    }
 
-return 1;
-}
+    printf("\n----- Student Details Stored in File -----\n");
 
-printf(&quot;\n----- Student Details Stored in File -----\n&quot;);
+    char ch;
 
-char ch;
+    while ((ch = fgetc(file)) != EOF)
+    {
+        printf("%c", ch);
+    }
 
-while ((ch = fgetc(file)) != EOF)
-{
-printf(&quot;%c&quot;, ch);
-}
+    fclose(file);
 
-fclose(file);
-
-return 0;
+    return 0;
 }
