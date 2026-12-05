@@ -1,29 +1,29 @@
-#include &lt;stdio.h&gt;
+#include <stdio.h>
 
 int main()
 {
-char str[100];
-int length = 0;
-int i;
+    char str[100];
+    int length = 0;
+    int i;
 
-printf(&quot;Enter a string: &quot;);
-scanf(&quot; %[^\n]&quot;, str);
+    printf("Enter a string: ");
+    scanf(" %[^\n]", str);
 
-while (str[length] != &#39;\0&#39;)
-{
-length++;
-}
+    while (str[length] != '\0')
+    {
+        length++;
+    }
 
-printf(&quot;\nLength of the string = %d\n&quot;, length);
+    printf("\nLength of the string = %d\n", length);
 
-printf(&quot;Reverse of the string = &quot;);
+    printf("Reverse of the string = ");
 
-for (i = length - 1; i &gt;= 0; i--)
-{
-printf(&quot;%c&quot;, str[i]);
-}
+    for (i = length - 1; i >= 0; i--)
+    {
+        printf("%c", str[i]);
+    }
 
-printf(&quot;\n&quot;);
+    printf("\n");
 
-return 0;
+    return 0;
 }
