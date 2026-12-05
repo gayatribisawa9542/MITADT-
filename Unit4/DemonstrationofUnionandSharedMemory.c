@@ -1,39 +1,38 @@
-#include &lt;stdio.h&gt;
+#include <stdio.h>
 
 union Data
 {
-int integer;
-
-float decimal;
-char character;
+    int integer;
+    float decimal;
+    char character;
 };
 
 int main()
 {
-union Data data;
+    union Data data;
 
-printf(&quot;Size of union = %lu bytes\n&quot;, sizeof(data));
+    printf("Size of union = %lu bytes\n", sizeof(data));
 
-data.integer = 100;
+    data.integer = 100;
 
-printf(&quot;\nAfter storing integer:\n&quot;);
-printf(&quot;Integer = %d\n&quot;, data.integer);
+    printf("\nAfter storing integer:\n");
+    printf("Integer = %d\n", data.integer);
 
-data.decimal = 25.5;
+    data.decimal = 25.5;
 
-printf(&quot;\nAfter storing float:\n&quot;);
-printf(&quot;Float = %.2f\n&quot;, data.decimal);
+    printf("\nAfter storing float:\n");
+    printf("Float = %.2f\n", data.decimal);
 
-data.character = &#39;A&#39;;
+    data.character = 'A';
 
-printf(&quot;\nAfter storing character:\n&quot;);
-printf(&quot;Character = %c\n&quot;, data.character);
+    printf("\nAfter storing character:\n");
+    printf("Character = %c\n", data.character);
 
-printf(&quot;\nMemory addresses of union members:\n&quot;);
+    printf("\nMemory addresses of union members:\n");
 
-printf(&quot;Address of integer = %p\n&quot;, (void *)&amp;data.integer);
-printf(&quot;Address of float = %p\n&quot;, (void *)&amp;data.decimal);
-printf(&quot;Address of character = %p\n&quot;, (void *)&amp;data.character);
+    printf("Address of integer = %p\n", (void *)&data.integer);
+    printf("Address of float = %p\n", (void *)&data.decimal);
+    printf("Address of character = %p\n", (void *)&data.character);
 
-return 0;
+    return 0;
 }
