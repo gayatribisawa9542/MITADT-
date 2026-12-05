@@ -1,24 +1,21 @@
-#include &lt;stdio.h&gt;
-
+#include <stdio.h>
 int main()
 {
-int arr[100];
-int n;
-int i;
-int sum = 0;
-
-printf(&quot;Enter the number of elements: &quot;);
-scanf(&quot;%d&quot;, &amp;n);
-
-printf(&quot;Enter %d elements:\n&quot;, n);
-
-for (i = 0; i &lt; n; i++)
-{
-scanf(&quot;%d&quot;, &amp;arr[i]);
-sum = sum + arr[i];
-}
-
-printf(&quot;Sum of array elements = %d\n&quot;, sum);
-
-return 0;
+    int arr[100];
+    int n;
+    int i;
+    int sum = 0;
+    
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+        sum = sum + arr[i];
+    }
+    
+    printf("Sum of array elements = %d\n", sum);
+    return 0;
 }
