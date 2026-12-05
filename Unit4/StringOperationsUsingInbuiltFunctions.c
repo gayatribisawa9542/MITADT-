@@ -1,76 +1,73 @@
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
+#include <stdio.h>
+#include <string.h>
 
 int main()
 {
-char str1[100];
+    char str1[100];
+    char str2[100];
+    char copy[100];
+    char reverse[100];
+    int length;
+    int i;
+    int result;
 
-char str2[100];
-char copy[100];
-char reverse[100];
-int length;
-int i;
-int result;
+    printf("Enter first string: ");
+    scanf(" %[^\n]", str1);
 
-printf(&quot;Enter first string: &quot;);
-scanf(&quot; %[^\n]&quot;, str1);
+    printf("Enter second string: ");
+    scanf(" %[^\n]", str2);
 
-printf(&quot;Enter second string: &quot;);
-scanf(&quot; %[^\n]&quot;, str2);
+    // 5.1 Copy Operation
+    strcpy(copy, str1);
 
-/* 5.1 Copy one string into another */
-strcpy(copy, str1);
+    printf("\n5.1 Copy Operation:\n");
+    printf("Copied string = %s\n", copy);
 
-printf(&quot;\n5.1 Copy Operation:\n&quot;);
-printf(&quot;Copied string = %s\n&quot;, copy);
+    // 5.2 Reverse Operation
+    strcpy(reverse, str1);
 
-/* 5.2 Reverse the string */
-strcpy(reverse, str1);
+    length = strlen(reverse);
 
-length = strlen(reverse);
+    for (i = 0; i < length / 2; i++)
+    {
+        char temp;
 
-for (i = 0; i &lt; length / 2; i++)
-{
+        temp = reverse[i];
+        reverse[i] = reverse[length - 1 - i];
+        reverse[length - 1 - i] = temp;
+    }
 
-char temp;
+    printf("\n5.2 Reverse Operation:\n");
+    printf("Reverse of first string = %s\n", reverse);
 
-temp = reverse[i];
-reverse[i] = reverse[length - 1 - i];
-reverse[length - 1 - i] = temp;
-}
+    // 5.3 Length Operation
+    printf("\n5.3 Length Operation:\n");
+    printf("Length of first string = %lu\n", strlen(str1));
+    printf("Length of second string = %lu\n", strlen(str2));
 
-printf(&quot;\n5.2 Reverse Operation:\n&quot;);
-printf(&quot;Reverse of first string = %s\n&quot;, reverse);
+    // 5.4 Compare Operation
+    result = strcmp(str1, str2);
 
-/* 5.3 Length of the string */
-printf(&quot;\n5.3 Length Operation:\n&quot;);
-printf(&quot;Length of first string = %lu\n&quot;, strlen(str1));
-printf(&quot;Length of second string = %lu\n&quot;, strlen(str2));
+    printf("\n5.4 Compare Operation:\n");
 
-/* 5.4 Compare two strings */
-result = strcmp(str1, str2);
+    if (result == 0)
+    {
+        printf("Both strings are equal.\n");
+    }
+    else if (result < 0)
+    {
+        printf("First string is smaller than second string.\n");
+    }
+    else
+    {
+        printf("First string is greater than second string.\n");
+    }
 
-printf(&quot;\n5.4 Compare Operation:\n&quot;);
+    // 5.5 Concatenation Operation
+    strcat(str1, str2);
 
-if (result == 0)
-{
-printf(&quot;Both strings are equal.\n&quot;);
-}
-else if (result &lt; 0)
-{
+    printf("\n5.5 Concatenation Operation:\n");
+    printf("Concatenated string = %s\n", str1);
 
-printf(&quot;First string is smaller than second string.\n&quot;);
-}
-else
-{
-printf(&quot;First string is greater than second string.\n&quot;);
-}
-
-/* 5.5 Concatenate one string to another */
-strcat(str1, str2);
-
-printf(&quot;\n5.5 Concatenation Operation:\n&quot;);
-printf(&quot;Concatenated string = %s\n&quot;, str1);
-
-return 0;
+    return 0;
 }
