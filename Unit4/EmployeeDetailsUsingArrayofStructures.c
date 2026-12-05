@@ -1,44 +1,44 @@
-#include &lt;stdio.h&gt;
+#include <stdio.h>
 
 struct Employee
 {
-int id;
-char name[50];
-float salary;
+    int id;
+    char name[50];
+    float salary;
 };
 
 int main()
 {
-struct Employee emp[100];
-int n;
-int i;
+    struct Employee emp[100];
+    int n;
+    int i;
 
-printf(&quot;Enter number of employees: &quot;);
-scanf(&quot;%d&quot;, &amp;n);
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
 
-for (i = 0; i &lt; n; i++)
-{
-printf(&quot;\nEnter details of Employee %d:\n&quot;, i + 1);
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of Employee %d:\n", i + 1);
 
-printf(&quot;Enter Employee ID: &quot;);
-scanf(&quot;%d&quot;, &amp;emp[i].id);
+        printf("Enter Employee ID: ");
+        scanf("%d", &emp[i].id);
 
-printf(&quot;Enter Employee Name: &quot;);
-scanf(&quot; %[^\n]&quot;, emp[i].name);
+        printf("Enter Employee Name: ");
+        scanf(" %[^\n]", emp[i].name);
 
-printf(&quot;Enter Employee Salary: &quot;);
-scanf(&quot;%f&quot;, &amp;emp[i].salary);
-}
+        printf("Enter Employee Salary: ");
+        scanf("%f", &emp[i].salary);
+    }
 
-printf(&quot;\n----- Employee Information -----\n&quot;);
+    printf("\n----- Employee Information -----\n");
 
-for (i = 0; i &lt; n; i++)
-{
-printf(&quot;\nEmployee %d\n&quot;, i + 1);
-printf(&quot;Employee ID = %d\n&quot;, emp[i].id);
-printf(&quot;Employee Name = %s\n&quot;, emp[i].name);
-printf(&quot;Employee Salary = %.2f\n&quot;, emp[i].salary);
-}
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEmployee %d\n", i + 1);
+        printf("Employee ID = %d\n", emp[i].id);
+        printf("Employee Name = %s\n", emp[i].name);
+        printf("Employee Salary = %.2f\n", emp[i].salary);
+    }
 
-return 0;
+    return 0;
 }
