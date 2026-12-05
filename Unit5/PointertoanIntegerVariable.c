@@ -1,22 +1,22 @@
-#include &lt;stdio.h&gt;
+#include <stdio.h>
 
 int main()
 {
-int num;
-int *ptr;
+    int num;
+    int *ptr;
 
-printf(&quot;Enter an integer: &quot;);
-scanf(&quot;%d&quot;, &amp;num);
+    printf("Enter an integer: ");
+    scanf("%d", &num);
 
-ptr = &amp;num;
+    ptr = &num;
 
-printf(&quot;\nUsing Variable:\n&quot;);
-printf(&quot;Value of variable = %d\n&quot;, num);
-printf(&quot;Address of variable = %p\n&quot;, (void *)&amp;num);
+    printf("\nUsing Variable:\n");
+    printf("Value of variable = %d\n", num);
+    printf("Address of variable = %p\n", (void *)&num);
 
-printf(&quot;\nUsing Pointer:\n&quot;);
-printf(&quot;Value using pointer = %d\n&quot;, *ptr);
-printf(&quot;Address using pointer = %p\n&quot;, (void *)ptr);
+    printf("\nUsing Pointer:\n");
+    printf("Value using pointer = %d\n", *ptr);
+    printf("Address using pointer = %p\n", (void *)ptr);
 
-return 0;
+    return 0;
 }
